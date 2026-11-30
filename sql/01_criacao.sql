@@ -1,4 +1,5 @@
-CREATE DATABASE IF NOT EXISTS sombras_do_reino;
+DROP DATABASE IF EXISTS sombras_do_reino;
+CREATE DATABASE sombras_do_reino;
 USE sombras_do_reino;
 
 CREATE TABLE classe_personagem (
@@ -14,7 +15,7 @@ CREATE TABLE personagem (
     nivel INT NOT NULL DEFAULT 1,
     recurso_atual INT NOT NULL,
     id_classe INT NOT NULL,
-    CONSTRAINT fk_personagem_classe 
+    CONSTRAINT fk_personagem_classe
         FOREIGN KEY (id_classe) REFERENCES classe_personagem(id_classe)
 );
 
@@ -31,9 +32,9 @@ CREATE TABLE inventario (
     id_item INT NOT NULL,
     quantidade INT NOT NULL CHECK (quantidade >= 0),
     PRIMARY KEY (id_personagem, id_item),
-    CONSTRAINT fk_inv_personagem 
+    CONSTRAINT fk_inv_personagem
         FOREIGN KEY (id_personagem) REFERENCES personagem(id_personagem),
-    CONSTRAINT fk_inv_item 
+    CONSTRAINT fk_inv_item
         FOREIGN KEY (id_item) REFERENCES item(id_item)
 );
 
@@ -43,9 +44,10 @@ CREATE TABLE partida (
     resultado VARCHAR(20) NOT NULL,
     turnos_jogados INT NOT NULL,
     inimigos_derrotados INT NOT NULL,
-    CONSTRAINT fk_partida_personagem 
+    CONSTRAINT fk_partida_personagem
         FOREIGN KEY (id_personagem) REFERENCES personagem(id_personagem)
 );
+
 ALTER TABLE personagem ADD COLUMN experiencia INT NOT NULL DEFAULT 0;
 
 CREATE TABLE rascunho (
