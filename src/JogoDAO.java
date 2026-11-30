@@ -6,7 +6,7 @@ import java.sql.SQLException;
 public class JogoDAO {
 
     public Personagem carregarHeroi(int idPersonagem) throws SQLException {
-        String sql = "SELECT nome, vida, recurso_atual, id_classe FROM personagem WHERE id_personagem = ?";
+        String sql = "SELECT nome, vida, nivel, recurso_atual, id_classe FROM personagem WHERE id_personagem = ?";
 
         try (Connection conn = ConexaoDB.conectar();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -16,13 +16,14 @@ public class JogoDAO {
                 if (rs.next()) {
                     String nome = rs.getString("nome");
                     int vida = rs.getInt("vida");
+                    int nivel = rs.getInt("nivel");
                     int recurso = rs.getInt("recurso_atual");
                     int idClasse = rs.getInt("id_classe");
 
                     if (idClasse == 1) {
-                        return new Mago(nome, vida, recurso);
+                        return new Mago(idPersonagem, nome, vida, nivel, recurso);
                     } else if (idClasse == 2) {
-                        return new Arqueiro(nome, vida, recurso);
+                        return new Arqueiro(idPersonagem, nome, vida, nivel, recurso);
                     }
                 }
             }
