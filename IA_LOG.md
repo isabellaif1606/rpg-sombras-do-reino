@@ -46,3 +46,12 @@
 * **Sugestão da IA:** Encapsular o estoque de poções em `Item.java` com método `usar()` retornando `0` quando zerado, gerenciar inimigos em `ArrayList<Personagem>` verificando `!horda.isEmpty()` antes de acessar índices, e validar entradas do menu via `Integer.parseInt(scanner.nextLine())` dentro de `try-catch`.
 * **Decisão do grupo:** Permitimos que o jogador escolha entre Mago ou Arqueiro no início da partida com 2 poções de cura (+30 de vida cada) contra uma horda de 3 inimigos variados.
 * **Teste realizado:** Compilamos todas as classes com `javac src/*.java` e executamos `java -cp src Main`, testando ataques, bloqueio ao acabar mana/flechas, limite de 2 poções, digitação de letras no menu (sem travar) e encerramento por vitória e fuga.
+
+---
+
+Registro 06 — Camada de Persistência JDBC (ConexaoDB e JogoDAO) e Segurança de Credenciais (Checkpoints 4 e 5)
+- Problema: O jogo funcionava apenas em memória e precisávamos conectar ao MySQL via JDBC para carregar e salvar o estado do herói e das poções sem expor a senha local do banco no repositório público do GitHub.
+- Prompt: Solicitamos a implementação da camada de conexão JDBC e DAO em Java parametrizando as credenciais via System.getProperty e mantendo compatibilidade com os construtores de Mago e Arqueiro.
+- Sugestão da IA: Criar ConexaoDB.java lendo System.getProperty("db.pass", ""), isolar as consultas e atualizações SQL em JogoDAO.java com PreparedStatement e garantir fallback seguro para modo memória caso o MySQL esteja indisponível.
+- Decisão do grupo: Implementamos ConexaoDB e JogoDAO integrados ao Main.java, versionamos o driver mysql-connector-j-8.4.0.jar na pasta lib/ para reprodutibilidade entre máquinas e adicionamos DROP DATABASE IF EXISTS no topo do 01_criacao.sql para reexecução limpa.
+- Teste realizado: Executamos os scripts SQL em ambiente limpo (T09), carregamos Eldrin no Java (T08), usamos 1 poção e encerramos a partida salvando no MySQL (T07), comprovando na reabertura que Eldrin retornou com Vida 75 e 2 poções no inventário.
